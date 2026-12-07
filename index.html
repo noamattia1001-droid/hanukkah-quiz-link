@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1240">
+<title>🕎 חידון חנוכה</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; font-family: "Segoe UI", Arial, sans-serif; color: #fff; background: linear-gradient(160deg, #0b1240, #141d5c); }
+  .m { font-size: 80px; } .t { font-size: 24px; font-weight: 800; } .s { opacity: .75; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div><div class="m">🕎</div><div class="t" id="t">נכנסים לחידון…</div><div class="s" id="s"></div></div>
+<script>
+const REPO = 'noamattia1001-droid/hanukkah-quiz-link';
+async function getUrl() {
+  try { // הכי עדכני: ישר מ-GitHub
+    const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/url.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ''))))).url; }
+  } catch {}
+  const r = await fetch('url.json?t=' + Date.now(), { cache: 'no-store' });
+  return (await r.json()).url;
+}
+getUrl().then(u => { if (u) location.replace(u); else throw 0; })
+  .catch(() => { document.getElementById('t').textContent = 'החידון עוד לא פתוח'; document.getElementById('s').textContent = 'נסו שוב בעוד רגע'; setTimeout(() => location.reload(), 5000); });
+</script>
+</body>
+</html>
